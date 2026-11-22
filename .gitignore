@@ -1,0 +1,37 @@
+# Swift / SwiftPM
+Fovea/.build/
+Fovea/.swiftpm/
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# Сборки и установщики (публикуются в GitHub Releases)
+build/
+dist/
+*.dmg
+*.pkg
+
+# Модели: тянутся скриптом по manifest.json, в git не хранятся
+*.mlpackage
+*.mlmodelc
+models/*.mlpackage
+models/*.mlmodelc
+models/*.onnx
+models/*.pt
+models/*.tflite
+models/source/
+
+# Сторонний легаси-референс (GPLv3/LGPLv3, не входит в сборку)
+WebGazer-master/
+
+# Записанные сессии и отчёты — большие бинарные артефакты
+sessions/
+reports/
+
+# Python-инструменты
+tools/.venv/
+tools/**/__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

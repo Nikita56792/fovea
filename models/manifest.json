@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "targetPlatform": "macOS 14+ (Apple Silicon, MLProgram, CPU_AND_NE)",
+  "hashAlgorithm": "sha256 over sorted Data/com.apple.CoreML/* files as concat(rel_posix_path + '\\0' + bytes)",
+  "benchmarkHardware": "Apple M4 Max (50 warmup + 100 iterations, compute_units=CPU_AND_NE)",
+  "models": [
+    {
+      "slot": "FaceDetector",
+      "name": "mediapipe_blazeface_short_range",
+      "filename": "FaceDetector.mlpackage",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "commercialUse": true,
+      "precision": "float16",
+      "sha256": "bf93148116819f442f0ccc52c760fee65d7e88c841c5b8e1f19d3e4ea2193542",
+      "filesSha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "358a69514b1cc0e5e817535bd89749c5987972809fe68bb8e718b0987bb76320",
+        "Data/com.apple.CoreML/weights/weight.bin": "4087d3724ce619549709dbd9e9b8d1029f1e690bcab7c41648853c4afa3de518"
+      },
+      "sizeBytes": 274008,
+      "inputName": "image",
+      "inputType": "image",
+      "inputShape": [
+        1,
+        3,
+        128,
+        128
+      ],
+      "inputColorLayout": "RGB",
+      "inputRange": "[-1.0, 1.0] via ImageType(scale=1/127.5, bias=[-1,-1,-1]) from uint8 [0,255]",
+      "outputNames": [
+        "regressors",
+        "classificators"
+      ],
+      "outputs": {
+        "regressors": {
+          "shape": [
+            1,
+            896,
+            16
+          ],
+          "dtype": "float32",
+          "description": "BlazeFace anchor-relative [dx,dy,w,h, 6*(kx,ky)] in 128px units"
+        },
+        "classificators": {
+          "shape": [
+            1,
+            896,
+            1
+          ],
+          "dtype": "float32",
+          "description": "Raw face detection logits (apply sigmoid)"
+        }
+      },
+      "convention": {
+        "anchors": 896,
+        "strides": [
+          8,
+          16
+        ],
+        "anchorsPerCell": [
+          2,
+          6
+        ],
+        "anchorOffset": [
+          0.5,
+          0.5
+        ],
+        "boxScale": 128.0,
+        "scoreActivation": "sigmoid",
+        "keypoints": [
+          "rightEye",
+          "leftEye",
+          "noseTip",
+          "mouthCenter",
+          "rightEarTragion",
+          "leftEarTragion"
+        ]
+      },
+      "benchMedianMs": 0.2282,
+      "benchP95Ms": 0.4653,
+      "benchFps": 4382.4,
+      "parity": {
+        "real_top_regressor_max_diff_px": 0.026546478271484375,
+        "real_top_regressor_max_diff_norm": 0.00020739436149597168,
+        "real_classificators_prob_max_diff": 0.0008314549922943115,
+        "rand_regressors_max_diff_px": 0.1670074462890625,
+        "rand_classificators_prob_max_diff": 0.0016386210918426514
+      }
+    },
+    {
+      "slot": "FaceLandmarker",
+      "name": "mediapipe_face_landmarks_v2",
+      "filename": "FaceLandmarker.mlpackage",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "commercialUse": true,
+      "precision": "float16",
+      "sha256": "272d749e6a856794646ef91fd14aaaaf513b56b18510c45a267921fb735951ba",
+      "filesSha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "a3b1627c04658a2a795e6f1ba6cebadfcd330bdd81665a12312b5a378304e4f0",
+        "Data/com.apple.CoreML/weights/weight.bin": "9d85272cfde38a1bad96dfb13addb38281b9e54158aa4ca2d736b16e0cf72cfc"
+      },
+      "sizeBytes": 2585774,
+      "inputName": "image",
+      "inputType": "image",
+      "inputShape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "inputColorLayout": "RGB",
+      "inputRange": "[0.0, 1.0] via ImageType(scale=1/255.0, bias=[0,0,0]) from uint8 [0,255]",
+      "outputNames": [
+        "landmarks",
+        "face_flag"
+      ],
+      "outputs": {
+        "landmarks": {
+          "shape": [
+            1,
+            1434
+          ],
+          "dtype": "float32",
+          "description": "478 landmarks x (x, y, z) in 256x256 crop pixel coordinates (0..256)"
+        },
+        "face_flag": {
+          "shape": [
+            1,
+            1
+          ],
+          "dtype": "float32",
+          "description": "Face presence probability sigmoid(Identity_1) in [0, 1], threshold 0.5"
+        }
+      },
+      "convention": {
+        "numLandmarks": 478,
+        "faceMeshCount": 468,
+        "irisCount": 10,
+        "leftIrisIndices": [
+          468,
+          469,
+          470,
+          471,
+          472
+        ],
+        "rightIrisIndices": [
+          473,
+          474,
+          475,
+          476,
+          477
+        ],
+        "leftIrisCenterIndex": 468,
+        "rightIrisCenterIndex": 473,
+        "coordinateUnits": "256x256 ROI pixels (divide by 256 for normalized [0,1] ROI coords)",
+        "preluImplementation": "native"
+      },
+      "benchMedianMs": 0.5586,
+      "benchP95Ms": 0.7782,
+      "benchFps": 1790.3,
+      "parity": {
+        "real_xy_median_px": 0.03135871887207031,
+        "real_xy_max_px": 0.130950927734375,
+        "real_iris_xy_max_px": 0.072052001953125,
+        "real_flag_max_diff": 0.0,
+        "rand_xy_max_px": 0.48590087890625,
+        "rand_flag_max_diff": 0.00033958209678530693
+      }
+    },
+    {
+      "slot": "FaceBlendshapes",
+      "name": "mediapipe_face_blendshapes_v1",
+      "filename": "FaceBlendshapes.mlpackage",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "commercialUse": true,
+      "precision": "float32",
+      "precisionNote": "float32 avoids fp16 overflow (>65504) when squaring 1760x1328/4K pixel coordinates in input normalization while running in ~0.15 ms",
+      "sha256": "65a7e88bed1f65c2f6cd029235d63f02baa914bf55f0ce90fcb2eceda0fe23a8",
+      "filesSha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "61dfd57a2adccf365fe7c8dd2ebe871b59a2276018e6a44d99b19a602847e920",
+        "Data/com.apple.CoreML/weights/weight.bin": "a8175202a198e3c86f40b8749a7849a0e17881f5d9ff20bf930a436e93496c5a"
+      },
+      "sizeBytes": 1840670,
+      "inputName": "landmarks",
+      "inputType": "multiarray",
+      "inputShape": [
+        1,
+        146,
+        2
+      ],
+      "inputRange": "Pixel coordinates (x * imageWidth, y * imageHeight) of the 146 selected face+iris landmarks",
+      "outputNames": [
+        "blendshapes"
+      ],
+      "outputs": {
+        "blendshapes": {
+          "shape": [
+            1,
+            52
+          ],
+          "dtype": "float32",
+          "description": "52 ARKit-compatible blendshape probabilities in [0, 1]"
+        }
+      },
+      "convention": {
+        "landmarkSubsetIndices146": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          13,
+          14,
+          17,
+          21,
+          33,
+          37,
+          39,
+          40,
+          46,
+          52,
+          53,
+          54,
+          55,
+          58,
+          61,
+          63,
+          65,
+          66,
+          67,
+          70,
+          78,
+          80,
+          81,
+          82,
+          84,
+          87,
+          88,
+          91,
+          93,
+          95,
+          103,
+          105,
+          107,
+          109,
+          127,
+          132,
+          133,
+          136,
+          144,
+          145,
+          146,
+          148,
+          149,
+          150,
+          152,
+          153,
+          154,
+          155,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          168,
+          172,
+          173,
+          176,
+          178,
+          181,
+          185,
+          191,
+          195,
+          197,
+          234,
+          246,
+          249,
+          251,
+          263,
+          267,
+          269,
+          270,
+          276,
+          282,
+          283,
+          284,
+          285,
+          288,
+          291,
+          293,
+          295,
+          296,
+          297,
+          300,
+          308,
+          310,
+          311,
+          312,
+          314,
+          317,
+          318,
+          321,
+          323,
+          324,
+          332,
+          334,
+          336,
+          338,
+          356,
+          361,
+          362,
+          365,
+          373,
+          374,
+          375,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          384,
+          385,
+          386,
+          387,
+          388,
+          389,
+          390,
+          397,
+          398,
+          400,
+          402,
+          405,
+          409,
+          415,
+          454,
+          466,
+          468,
+          469,
+          470,
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477
+        ],
+        "blendshapeNames52": [
+          "_neutral",
+          "browDownLeft",
+          "browDownRight",
+          "browInnerUp",
+          "browOuterUpLeft",
+          "browOuterUpRight",
+          "cheekPuff",
+          "cheekSquintLeft",
+          "cheekSquintRight",
+          "eyeBlinkLeft",
+          "eyeBlinkRight",
+          "eyeLookDownLeft",
+          "eyeLookDownRight",
+          "eyeLookInLeft",
+          "eyeLookInRight",
+          "eyeLookOutLeft",
+          "eyeLookOutRight",
+          "eyeLookUpLeft",
+          "eyeLookUpRight",
+          "eyeSquintLeft",
+          "eyeSquintRight",
+          "eyeWideLeft",
+          "eyeWideRight",
+          "jawForward",
+          "jawLeft",
+          "jawOpen",
+          "jawRight",
+          "mouthClose",
+          "mouthDimpleLeft",
+          "mouthDimpleRight",
+          "mouthFrownLeft",
+          "mouthFrownRight",
+          "mouthFunnel",
+          "mouthLeft",
+          "mouthLowerDownLeft",
+          "mouthLowerDownRight",
+          "mouthPressLeft",
+          "mouthPressRight",
+          "mouthPucker",
+          "mouthRight",
+          "mouthRollLower",
+          "mouthRollUpper",
+          "mouthShrugLower",
+          "mouthShrugUpper",
+          "mouthSmileLeft",
+          "mouthSmileRight",
+          "mouthStretchLeft",
+          "mouthStretchRight",
+          "mouthUpperUpLeft",
+          "mouthUpperUpRight",
+          "noseSneerLeft",
+          "noseSneerRight"
+        ]
+      },
+      "benchMedianMs": 0.1582,
+      "benchP95Ms": 0.2196,
+      "benchFps": 6320.0,
+      "parity": {
+        "blendshapes_max_diff": 1.6093254089355469e-06
+      }
+    },
+    {
+      "slot": "GazeNetFast",
+      "name": "mobileone_s0_gaze360",
+      "filename": "MobileOneGaze.mlpackage",
+      "version": "1.0.0",
+      "license": "MIT",
+      "commercialUse": true,
+      "sourceUrl": "https://github.com/yakhyo/gaze-estimation/releases/download/weights/mobileone_s0.pt",
+      "precision": "float16",
+      "sha256": "74de26fd3f7989f7d02a2c546cc3751e39ded71ac9f751a9c45bf492a4275072",
+      "filesSha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "8bab1142695abd067f004fd80128a7511ffbee67fd427f1852bef53164b685a2",
+        "Data/com.apple.CoreML/weights/weight.bin": "ac9bc9c8e3459a415040fe7aaf1f9c941e785aff22c3affe06703e06fc61a26e"
+      },
+      "sizeBytes": 2553412,
+      "inputName": "image",
+      "inputType": "image",
+      "inputShape": [
+        1,
+        3,
+        448,
+        448
+      ],
+      "inputColorLayout": "RGB",
+      "inputRange": "uint8 RGB [0,255] via ImageType(scale=1/255.0); exact ImageNet norm (mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225]) fused inside model",
+      "outputNames": [
+        "yaw_logits",
+        "pitch_logits"
+      ],
+      "outputs": {
+        "yaw_logits": {
+          "shape": [
+            1,
+            90
+          ],
+          "dtype": "float32",
+          "description": "90-bin yaw classification logits (Gaze360)"
+        },
+        "pitch_logits": {
+          "shape": [
+            1,
+            90
+          ],
+          "dtype": "float32",
+          "description": "90-bin pitch classification logits (Gaze360)"
+        }
+      },
+      "convention": {
+        "outputOrder": [
+          "yaw_logits",
+          "pitch_logits"
+        ],
+        "units": "logits -> degrees -> radians",
+        "bins": 90,
+        "binwidthDeg": 4.0,
+        "angleOffsetDeg": 180.0,
+        "decodeFormula": "angle_deg = sum(softmax(logits) * arange(90)) * 4.0 - 180.0; angle_rad = angle_deg * pi / 180",
+        "gazeVectorFormulaNCS": "g_n = (-cos(pitch)*sin(yaw), -sin(pitch), -cos(pitch)*cos(yaw))",
+        "straightAheadVectorNCS": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "signConvention": "OpenCV CCS (+X right, +Y down, +Z camera->face): negative yaw = looking viewer's right (+X), positive pitch = looking up (-Y)",
+        "normalization": "Full face bounding box crop resized to 448x448 (no Zhang-2018 warp required, compatible with normalized face crop too)",
+        "imagenetMean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "imagenetStd": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "benchMedianMs": 0.8629,
+      "benchP95Ms": 0.9882,
+      "benchFps": 1158.8,
+      "parity": {
+        "max_logit_diff": 0.17378997802734375,
+        "real_face_angular_errors_deg": [
+          0.5380884000451565,
+          0.345323998148128
+        ],
+        "median_angular_error_deg": 0.20357163954234458,
+        "max_angular_error_deg": 1.5445187141681775
+      }
+    },
+    {
+      "slot": "GazeNetAccurate",
+      "name": "unigaze_b16_joint",
+      "filename": "UniGazeB16.mlpackage",
+      "version": "1.0.0",
+      "license": "MG-NC-RAI-2.0",
+      "commercialUse": false,
+      "sourceUrl": "https://huggingface.co/UniGaze/UniGaze-models/resolve/main/unigaze_b16_joint.safetensors",
+      "precision": "float16",
+      "sha256": "9127f192eb3d8c8aa57e8c90799f1256ed3aad18e95856e6c28ffb8af6a1a463",
+      "filesSha256": {
+        "Data/com.apple.CoreML/model.mlmodel": "95a42666b13d1037a3d59ab9b586e1278db49dbd1854ff7e3da16e0aeb767525",
+        "Data/com.apple.CoreML/weights/weight.bin": "2fc3a701ae6657d1f5b8ece09ce3398c10f9d880be6718439e4af47eab81b267"
+      },
+      "sizeBytes": 171786660,
+      "inputName": "image",
+      "inputType": "image",
+      "inputShape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "inputColorLayout": "RGB",
+      "inputRange": "uint8 RGB [0,255] via ImageType(scale=1/255.0); exact ImageNet norm (mean=[0.485,0.456,0.406], std=[0.229,0.224,0.225]) fused inside model",
+      "outputNames": [
+        "gaze_pitch_yaw"
+      ],
+      "outputs": {
+        "gaze_pitch_yaw": {
+          "shape": [
+            1,
+            2
+          ],
+          "dtype": "float32",
+          "description": "[pitch, yaw] in radians in Normalized Camera Space (NCS)"
+        }
+      },
+      "convention": {
+        "outputOrder": [
+          "pitch",
+          "yaw"
+        ],
+        "units": "radians",
+        "d_n_mm": 600.0,
+        "focal_norm_px": 960.0,
+        "roi_size": [
+          224,
+          224
+        ],
+        "normalization": "Zhang-Sugano-Bulling (ETRA 2018): W = K_n * diag(1, 1, d_n/||e||) * R_n * K^-1 for image warp; g_c = R_n^T * g_n (no scaling matrix on gaze vector)",
+        "gazeVectorFormulaNCS": "g_n = (-cos(pitch)*sin(yaw), -sin(pitch), -cos(pitch)*cos(yaw))",
+        "straightAheadVectorNCS": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "signConvention": "OpenCV CCS (+X right, +Y down, +Z camera->face): negative yaw = looking viewer's right (+X), positive pitch = looking up (-Y)",
+        "imagenetMean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "imagenetStd": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "aneVariant": "ane_4d"
+      },
+      "benchMedianMs": 4.2738,
+      "benchP95Ms": 4.5995,
+      "benchFps": 234.0,
+      "parity": {
+        "max_rad_diff": 0.0025985538959503174,
+        "real_face_angular_errors_deg": [
+          0.04094396920294982,
+          0.021508911599606072
+        ],
+        "median_angular_error_deg": 0.03999865684421777,
+        "max_angular_error_deg": 0.14751592424221344
+      }
+    }
+  ]
+}

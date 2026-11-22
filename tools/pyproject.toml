@@ -1,0 +1,25 @@
+[project]
+name = "fovea-tools"
+version = "0.1.0"
+description = "Инструменты Fovea: конверсия моделей, обучение, офлайн-оценка. В поставку не входят."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26",
+    "ai-edge-litert>=1.0",
+]
+
+[project.optional-dependencies]
+# Тяжёлая часть ставится отдельно: `uv sync --extra convert`.
+# Осмотр моделей должен работать без торча и коремлтулза.
+convert = [
+    "coremltools>=8.0",
+    "torch>=2.4",
+    "onnx>=1.16",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fovea_tools"]
